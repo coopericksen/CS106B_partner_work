@@ -1,0 +1,57 @@
+Q1. Use the above encoding tree to decode the bit sequence `0101100011`.
+A1. MOONS
+
+Q2. Prepare a table for the above encoding tree that lists each character with its assigned bit sequence.
+Use your table to encode the string `"SONS"`.
+A2.
+
+____________________________
+| Character | Bit Sequence |
+|:---------:|:------------:|
+|     N     |      00      |
+|     M     |      010     |
+|     S     |      011     |
+|     O     |      1       |
+|___________|______________|
+
+SONS = 011100011
+
+Q3. Huffman codes obey the _prefix_ property: no character's encoded bit sequence is a prefix of any other.
+What feature of an encoding tree demonstrates that it obeys the prefix property?
+A3. The Huffman codes only assigns letters onto leaves of the tree while keeping the parent nodes unassigned as they are only used as paths to each letter.
+
+Q4. Flatten the encoding tree above on the right into its sequence of bits (tree shape) and sequence of characters (tree leaves).
+A4. 1101000 - NMSO
+
+Q5. Unflatten the sequences `110100100` (tree shape) and `FLERA` (tree leaves) to reconstruct the original encoding tree.
+A5. 
+
+       *
+     /   \
+   *      *
+ /  \    /  \
+F   *   R    A
+   / \
+  L   E
+
+Q6. Construct a Huffman coding tree for the input `"BOOKKEEPER"`.
+A6. 11101000100 - BRPKEO
+
+          *
+        /   \
+       *     *
+     /  \   / \
+    *   K  E   O
+   / \
+  B   *
+     / \
+    R   P
+
+Q7. Calculate the entropy of your Huffman tree for `"BOOKKEEPER"`.
+Confirm that if you had chosen to break ties in a different manner when constructing the tree,
+this alternate tree has the same entropy as the optimal result.
+A7. 1*(B=3) + 2*(O=2) + 2*(K=2) + 3*(E=2) + 1*(P=4) + 1*(R=4) = 3 + 4 + 4 + 6 + 4 + 4 = 25/10 = 2.5 bits per character
+
+Q8. Consider the space of inputs of length 1000 that consists of varied occurrences of 100 distinct characters. Of those various inputs, contrast which inputs result in a balanced Huffman tree versus those that produce a very lopsided Huffman tree. As an example, what if each of the 100 characters were represented 10 times (for a total of 1000 characters)? What would the Huffman tree look like? What if, instead, 99 of the characters was represented only once, but the remaining character was represented 901 times (again, for a total of 1000 characters)? What would the Huffman tree look like? Which of the two Huffman trees achieves more significant compression? What does this tell you about what makes for a "good" versus "bad" Huffman tree?
+A8. In the first example, the Huffman tree would look balanced, with all characters having a similar encoding length. On the other hand, the second example would have a branch at the top for the repeating character. The other branch would have a balanced tree nested under it. The second example would have a tree with better compression as 901 of its characters could be represented with a single bit. A "good" Huffman tree will take advantage of repeating characters and save lower depths for rare characters.
+
